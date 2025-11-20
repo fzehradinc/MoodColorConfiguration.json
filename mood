@@ -1,0 +1,979 @@
+{
+  "version": "1.0",
+  "meta": {
+    "name": "MoodColorConfiguration",
+    "language": "tr",
+    "description": "Duygu analizi sorulari, puanlama ve duygu rengi -> icerik eslestirme konfigurasyonu.",
+    "createdBy": "ChatGPT",
+    "notes": "Bu dosya n8n workflow icinde sorulari gosterme, cevaplari puanlama ve dogru duygu rengine gore ayet/esma/dua secimi icin tasarlandi."
+  },
+  "dimensions": [
+    {
+      "id": "hope",
+      "label_tr": "Umut Seviyesi"
+    },
+    {
+      "id": "anxiety",
+      "label_tr": "Kaygi Seviyesi"
+    },
+    {
+      "id": "energy",
+      "label_tr": "Enerji / Yorgunluk"
+    },
+    {
+      "id": "selfWorth",
+      "label_tr": "Oz-deger"
+    },
+    {
+      "id": "spiritualConnection",
+      "label_tr": "Manevi Bag"
+    },
+    {
+      "id": "loneliness",
+      "label_tr": "Yalnizlik / Baglilik Ihtiyaci"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1_open",
+      "type": "open_text",
+      "dimension": null,
+      "includeInScoring": false,
+      "text_tr": "Son gunlerde kalbinde neler olup bittigini anlamama yardim eder misin? Genel olarak kendini nasil hissediyorsun?"
+    },
+    {
+      "id": "q2_energy_1",
+      "type": "single_choice",
+      "dimension": "energy",
+      "includeInScoring": true,
+      "text_tr": "Kendine karsi su aralar nazik misin, yoksa biraz yorulmus hissediyor musun?",
+      "options": [
+        {
+          "id": "q2o1",
+          "label_tr": "Son zamanlarda kendimi cok yorgun ve kirilgan hissediyorum.",
+          "score": 1
+        },
+        {
+          "id": "q2o2",
+          "label_tr": "Genelde enerjim dusuk, biraz toparlanmaya ihtiyacim var.",
+          "score": 2
+        },
+        {
+          "id": "q2o3",
+          "label_tr": "Ne iyi ne kotu… idare ediyorum sanirim.",
+          "score": 3
+        },
+        {
+          "id": "q2o4",
+          "label_tr": "Cogu gun enerjim yerinde, kendimi toparlayabiliyorum.",
+          "score": 4
+        },
+        {
+          "id": "q2o5",
+          "label_tr": "Kendimi hafif, enerjik ve dengeli hissediyorum.",
+          "score": 5
+        }
+      ]
+    },
+    {
+      "id": "q3_hope_1",
+      "type": "single_choice",
+      "dimension": "hope",
+      "includeInScoring": true,
+      "text_tr": "Yakin gelecege dair dusundugunde icinden hafif bir umut hissi geciyor mu?",
+      "options": [
+        {
+          "id": "q3o1",
+          "label_tr": "Pek umut hissetmiyorum, her sey biraz agir geliyor.",
+          "score": 1
+        },
+        {
+          "id": "q3o2",
+          "label_tr": "Bazen hissediyorum ama cogu zaman zorlanıyorum.",
+          "score": 2
+        },
+        {
+          "id": "q3o3",
+          "label_tr": "Ara sira oluyor, ara sira olmuyor.",
+          "score": 3
+        },
+        {
+          "id": "q3o4",
+          "label_tr": "Genelde umutlaniyorum, icimde hafif bir ferahlik oluyor.",
+          "score": 4
+        },
+        {
+          "id": "q3o5",
+          "label_tr": "Kendimi gelecege karsi umut dolu hissediyorum.",
+          "score": 5
+        }
+      ]
+    },
+    {
+      "id": "q4_hope_2",
+      "type": "single_choice",
+      "dimension": "hope",
+      "includeInScoring": true,
+      "reverseScore": true,
+      "text_tr": "Su sralar bir seylerin yoluna girecegine inanmak sana zor mu geliyor?",
+      "options": [
+        {
+          "id": "q4o1",
+          "label_tr": "Evet, gercekten cok zor geliyor.",
+          "score": 5
+        },
+        {
+          "id": "q4o2",
+          "label_tr": "Bazen zor geliyor.",
+          "score": 4
+        },
+        {
+          "id": "q4o3",
+          "label_tr": "Kararsizim, bazen zor bazen degil.",
+          "score": 3
+        },
+        {
+          "id": "q4o4",
+          "label_tr": "Genelde inancimi kaybetmiyorum.",
+          "score": 2
+        },
+        {
+          "id": "q4o5",
+          "label_tr": "Hayatin duzelecegine kolayca inaniyorum.",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "id": "q5_anxiety_1",
+      "type": "single_choice",
+      "dimension": "anxiety",
+      "includeInScoring": true,
+      "text_tr": "Kalbin son gunlerde daha cok sikisiyor ya da endiseli hissettigin oluyor mu?",
+      "options": [
+        {
+          "id": "q5o1",
+          "label_tr": "Evet, neredeyse her gun hissediyorum.",
+          "score": 1
+        },
+        {
+          "id": "q5o2",
+          "label_tr": "Sik sik oluyor.",
+          "score": 2
+        },
+        {
+          "id": "q5o3",
+          "label_tr": "Ara ara hissediyorum.",
+          "score": 3
+        },
+        {
+          "id": "q5o4",
+          "label_tr": "Nadiren oluyor.",
+          "score": 4
+        },
+        {
+          "id": "q5o5",
+          "label_tr": "Genelde icim sakin.",
+          "score": 5
+        }
+      ]
+    },
+    {
+      "id": "q6_anxiety_2",
+      "type": "single_choice",
+      "dimension": "anxiety",
+      "includeInScoring": true,
+      "text_tr": "Gece kafani yastiga koydugunda zihnin kolay kolay susmuyor mu?",
+      "options": [
+        {
+          "id": "q6o1",
+          "label_tr": "Evet, zihnim hic durmuyor gibi.",
+          "score": 1
+        },
+        {
+          "id": "q6o2",
+          "label_tr": "Cogu zaman susmuyor.",
+          "score": 2
+        },
+        {
+          "id": "q6o3",
+          "label_tr": "Bazen oluyor.",
+          "score": 3
+        },
+        {
+          "id": "q6o4",
+          "label_tr": "Genelde kolay sakinlesiyorum.",
+          "score": 4
+        },
+        {
+          "id": "q6o5",
+          "label_tr": "Uyurken zihnim hemen rahatliyor.",
+          "score": 5
+        }
+      ]
+    },
+    {
+      "id": "q7_energy_2",
+      "type": "single_choice",
+      "dimension": "energy",
+      "includeInScoring": true,
+      "text_tr": "Kendini gune baslarken ne kadar enerjik hissediyorsun?",
+      "options": [
+        {
+          "id": "q7o1",
+          "label_tr": "Neredeyse hic enerjim yok.",
+          "score": 1
+        },
+        {
+          "id": "q7o2",
+          "label_tr": "Genelde yorgun kalkiyorum.",
+          "score": 2
+        },
+        {
+          "id": "q7o3",
+          "label_tr": "Ne enerjik ne yorgun—orta hal.",
+          "score": 3
+        },
+        {
+          "id": "q7o4",
+          "label_tr": "Cogu gun enerjim yerinde.",
+          "score": 4
+        },
+        {
+          "id": "q7o5",
+          "label_tr": "Gune canli ve istekli basliyorum.",
+          "score": 5
+        }
+      ]
+    },
+    {
+      "id": "q8_energy_3",
+      "type": "single_choice",
+      "dimension": "energy",
+      "includeInScoring": true,
+      "text_tr": "Son gunlerde bedenin ve ruhunun dinlenmeye daha cok ihtiyac duydugunu hissediyor musun?",
+      "options": [
+        {
+          "id": "q8o1",
+          "label_tr": "Evet, cok fazla hissediyorum.",
+          "score": 1
+        },
+        {
+          "id": "q8o2",
+          "label_tr": "Sik sik hissediyorum.",
+          "score": 2
+        },
+        {
+          "id": "q8o3",
+          "label_tr": "Ara sira hissediyorum.",
+          "score": 3
+        },
+        {
+          "id": "q8o4",
+          "label_tr": "Nadiren hissediyorum.",
+          "score": 4
+        },
+        {
+          "id": "q8o5",
+          "label_tr": "Genelde dengede hissediyorum.",
+          "score": 5
+        }
+      ]
+    },
+    {
+      "id": "q9_selfWorth_1",
+      "type": "single_choice",
+      "dimension": "selfWorth",
+      "includeInScoring": true,
+      "text_tr": "Kendini degerli biri olarak gorme konusunda su sralar nerede hissediyorsun?",
+      "options": [
+        {
+          "id": "q9o1",
+          "label_tr": "Kendimi pek degerli hissetmiyorum, zorlanıyorum.",
+          "score": 1
+        },
+        {
+          "id": "q9o2",
+          "label_tr": "Bazen hissediyorum ama cogu zaman zor.",
+          "score": 2
+        },
+        {
+          "id": "q9o3",
+          "label_tr": "Orta—kararsizim.",
+          "score": 3
+        },
+        {
+          "id": "q9o4",
+          "label_tr": "Genelde kendimi degerli hissediyorum.",
+          "score": 4
+        },
+        {
+          "id": "q9o5",
+          "label_tr": "Kendimin kiymetini tamamen hissediyorum.",
+          "score": 5
+        }
+      ]
+    },
+    {
+      "id": "q10_selfWorth_2",
+      "type": "single_choice",
+      "dimension": "selfWorth",
+      "includeInScoring": true,
+      "text_tr": "Sevgiye ve ilgiye layik oldugunu hissetmen ne kadar kolay?",
+      "options": [
+        {
+          "id": "q10o1",
+          "label_tr": "Zorlaniyorum, bunu hissetmek bana guc geliyor.",
+          "score": 1
+        },
+        {
+          "id": "q10o2",
+          "label_tr": "Bazen zorlanıyorum.",
+          "score": 2
+        },
+        {
+          "id": "q10o3",
+          "label_tr": "Kimi zaman kolay, kimi zaman degil.",
+          "score": 3
+        },
+        {
+          "id": "q10o4",
+          "label_tr": "Genelde kolay.",
+          "score": 4
+        },
+        {
+          "id": "q10o5",
+          "label_tr": "Kendimi sevgiye tamamen layik hissediyorum.",
+          "score": 5
+        }
+      ]
+    },
+    {
+      "id": "q11_spiritual_1",
+      "type": "single_choice",
+      "dimension": "spiritualConnection",
+      "includeInScoring": true,
+      "text_tr": "Kalbini Allah’a acmak, O’na icinden geleni soylemek sana son zamanlarda kolay geliyor mu?",
+      "options": [
+        {
+          "id": "q11o1",
+          "label_tr": "Hayir, zorlanıyorum.",
+          "score": 1
+        },
+        {
+          "id": "q11o2",
+          "label_tr": "Biraz zor geliyor.",
+          "score": 2
+        },
+        {
+          "id": "q11o3",
+          "label_tr": "Bazen geliyor, bazen gelmiyor.",
+          "score": 3
+        },
+        {
+          "id": "q11o4",
+          "label_tr": "Genelde kolay geliyor.",
+          "score": 4
+        },
+        {
+          "id": "q11o5",
+          "label_tr": "Cok icten ve dogal geliyor.",
+          "score": 5
+        }
+      ]
+    },
+    {
+      "id": "q12_spiritual_2",
+      "type": "single_choice",
+      "dimension": "spiritualConnection",
+      "includeInScoring": true,
+      "text_tr": "Zor hissettiginde O’na siginmak icini biraz rahatlatiyor mu?",
+      "options": [
+        {
+          "id": "q12o1",
+          "label_tr": "Pek rahatlatmiyor.",
+          "score": 1
+        },
+        {
+          "id": "q12o2",
+          "label_tr": "Cok az rahatlatiyor.",
+          "score": 2
+        },
+        {
+          "id": "q12o3",
+          "label_tr": "Ara ara rahatlatiyor.",
+          "score": 3
+        },
+        {
+          "id": "q12o4",
+          "label_tr": "Genelde rahatlatiyor.",
+          "score": 4
+        },
+        {
+          "id": "q12o5",
+          "label_tr": "Icimi tamamen huzurla dolduruyor.",
+          "score": 5
+        }
+      ]
+    },
+    {
+      "id": "q13_loneliness_1",
+      "type": "single_choice",
+      "dimension": "loneliness",
+      "includeInScoring": true,
+      "text_tr": "Kendini duygusal olarak ne kadar yalniz hissediyorsun?",
+      "options": [
+        {
+          "id": "q13o1",
+          "label_tr": "Cok yalniz hissediyorum.",
+          "score": 1
+        },
+        {
+          "id": "q13o2",
+          "label_tr": "Sik sik yalniz hissediyorum.",
+          "score": 2
+        },
+        {
+          "id": "q13o3",
+          "label_tr": "Bazen hissediyorum.",
+          "score": 3
+        },
+        {
+          "id": "q13o4",
+          "label_tr": "Nadiren hissediyorum.",
+          "score": 4
+        },
+        {
+          "id": "q13o5",
+          "label_tr": "Genelde kendimi guvende ve bagli hissediyorum.",
+          "score": 5
+        }
+      ]
+    },
+    {
+      "id": "q14_loneliness_2",
+      "type": "single_choice",
+      "dimension": "loneliness",
+      "includeInScoring": true,
+      "text_tr": "Yakin hissettigin birine icindekileri anlatma ihtiyacin artti mi?",
+      "options": [
+        {
+          "id": "q14o1",
+          "label_tr": "Evet, cok artti.",
+          "score": 1
+        },
+        {
+          "id": "q14o2",
+          "label_tr": "Sik sik oluyor.",
+          "score": 2
+        },
+        {
+          "id": "q14o3",
+          "label_tr": "Ara ara oluyor.",
+          "score": 3
+        },
+        {
+          "id": "q14o4",
+          "label_tr": "Nadiren oluyor.",
+          "score": 4
+        },
+        {
+          "id": "q14o5",
+          "label_tr": "Su an cok ihtiyac duymuyorum.",
+          "score": 5
+        }
+      ]
+    }
+  ],
+  "scoring": {
+    "dimensionAggregation": {
+      "hope": {
+        "questionIds": [
+          "q3_hope_1",
+          "q4_hope_2"
+        ],
+        "method": "average",
+        "reverseScoreQuestionIds": [
+          "q4_hope_2"
+        ]
+      },
+      "anxiety": {
+        "questionIds": [
+          "q5_anxiety_1",
+          "q6_anxiety_2"
+        ],
+        "method": "average"
+      },
+      "energy": {
+        "questionIds": [
+          "q2_energy_1",
+          "q7_energy_2",
+          "q8_energy_3"
+        ],
+        "method": "average"
+      },
+      "selfWorth": {
+        "questionIds": [
+          "q9_selfWorth_1",
+          "q10_selfWorth_2"
+        ],
+        "method": "average"
+      },
+      "spiritualConnection": {
+        "questionIds": [
+          "q11_spiritual_1",
+          "q12_spiritual_2"
+        ],
+        "method": "average"
+      },
+      "loneliness": {
+        "questionIds": [
+          "q13_loneliness_1",
+          "q14_loneliness_2"
+        ],
+        "method": "average"
+      }
+    },
+    "moodScore": {
+      "description": "Genel duygu skoru: hope, energy, selfWorth, spiritualConnection pozitif; anxiety ve loneliness ters cevrilerek ortalama alinir.",
+      "inputs": [
+        {
+          "type": "dimension",
+          "id": "hope"
+        },
+        {
+          "type": "dimension",
+          "id": "energy"
+        },
+        {
+          "type": "dimension",
+          "id": "selfWorth"
+        },
+        {
+          "type": "dimension",
+          "id": "spiritualConnection"
+        },
+        {
+          "type": "dimension",
+          "id": "anxiety",
+          "transform": "invert_1_to_5"
+        },
+        {
+          "type": "dimension",
+          "id": "loneliness",
+          "transform": "invert_1_to_5"
+        }
+      ],
+      "aggregation": "average",
+      "scaleMin": 1,
+      "scaleMax": 5
+    },
+    "moodColorRules": [
+      {
+        "id": "night",
+        "label_tr": "Gece",
+        "description_tr": "Derin huzun ve yorgunluk hissi; kalp teselli ve rahmet ariyor.",
+        "scoreRange": {
+          "min": 1,
+          "max": 2
+        }
+      },
+      {
+        "id": "twilight",
+        "label_tr": "Alacakaranlik",
+        "description_tr": "Kaygili ama icinde hala umut arayan kalp; sukunet ve tevekkul ihtiyaci yuksek.",
+        "scoreRange": {
+          "min": 2.01,
+          "max": 2.9
+        }
+      },
+      {
+        "id": "sunrise",
+        "label_tr": "Gun Dogumu",
+        "description_tr": "Toparlanmaya baslayan, yonunu bulmak ve bagini tazelemek isteyen kalp.",
+        "scoreRange": {
+          "min": 2.91,
+          "max": 3.7
+        }
+      },
+      {
+        "id": "sun",
+        "label_tr": "Gunes",
+        "description_tr": "Huzurlu ve sukre yakin; bu hali korumaya ve derinlestirmeye niyet eden kalp.",
+        "scoreRange": {
+          "min": 3.71,
+          "max": 5
+        }
+      }
+    ]
+  },
+  "content": {
+    "verses": [
+      {
+        "id": "v_inshirah_94_5_6",
+        "surah_name_tr": "Inshirah",
+        "surah_name_ar": "Ash-Sharh",
+        "reference": "94:5-6",
+        "text_summary_tr": "Zorlukla beraber mutlaka bir kolaylik oldugunu, tekrar tekrar vurgular.",
+        "topics": [
+          "sabir",
+          "imtihan",
+          "kolaylik",
+          "umut"
+        ]
+      },
+      {
+        "id": "v_baqara_2_286",
+        "surah_name_tr": "Bakara",
+        "surah_name_ar": "Al-Baqarah",
+        "reference": "2:286",
+        "text_summary_tr": "Allah hic kimseye gucunun yettiginden fazlasini yuklemez; dualar ve teslimiyet vurgulanir.",
+        "topics": [
+          "yuk",
+          "dayaniklilik",
+          "teselli",
+          "tevekkul"
+        ]
+      },
+      {
+        "id": "v_zumar_39_53",
+        "surah_name_tr": "Zumer",
+        "surah_name_ar": "Az-Zumar",
+        "reference": "39:53",
+        "text_summary_tr": "Allah’in rahmetinden umit kesmemeyi, ne kadar hata olursa olsun geri donus kapisinin acik oldugunu haber verir.",
+        "topics": [
+          "rahmet",
+          "magfiret",
+          "umut",
+          "pismanlik"
+        ]
+      },
+      {
+        "id": "v_rad_13_28",
+        "surah_name_tr": "Ra'd",
+        "surah_name_ar": "Ar-Ra'd",
+        "reference": "13:28",
+        "text_summary_tr": "Kalplerin asla Allah’i anmakla huzur bulacagini bildirir.",
+        "topics": [
+          "zikir",
+          "huzur",
+          "sukunet"
+        ]
+      },
+      {
+        "id": "v_talaq_65_2_3",
+        "surah_name_tr": "Talak",
+        "surah_name_ar": "At-Talaq",
+        "reference": "65:2-3",
+        "text_summary_tr": "Allah’a karsi takva sahibi olan icin cikis yollarinin acilacagini ve ummadigi yerden rizik gelecegini bildirir.",
+        "topics": [
+          "tevekkul",
+          "cikis_yolu",
+          "rizik",
+          "guven"
+        ]
+      },
+      {
+        "id": "v_baqara_2_186",
+        "surah_name_tr": "Bakara",
+        "surah_name_ar": "Al-Baqarah",
+        "reference": "2:186",
+        "text_summary_tr": "Dua eden kuluna Allah’in yakin oldugunu, dua ettiginde icabet ettigini soyleyen ayet.",
+        "topics": [
+          "dua",
+          "yakinlik",
+          "manevi_bag"
+        ]
+      },
+      {
+        "id": "v_ankabut_29_69",
+        "surah_name_tr": "Ankebut",
+        "surah_name_ar": "Al-Ankabut",
+        "reference": "29:69",
+        "text_summary_tr": "Allah yolunda gayret edenlerin, O’nun yollarina iletilecegi mujdesi.",
+        "topics": [
+          "gayret",
+          "yol_bulma",
+          "destek"
+        ]
+      },
+      {
+        "id": "v_ibrahim_14_7",
+        "surah_name_tr": "Ibrahim",
+        "surah_name_ar": "Ibrahim",
+        "reference": "14:7",
+        "text_summary_tr": "Sukredilirse nimetin artacagini, nankor olunursa azabin siddetli olacagini bildirir.",
+        "topics": [
+          "sukur",
+          "nimet",
+          "farkindalik"
+        ]
+      },
+      {
+        "id": "v_rahman_55_13",
+        "surah_name_tr": "Rahman",
+        "surah_name_ar": "Ar-Rahman",
+        "reference": "55:13",
+        "text_summary_tr": "Rabbinizin hangi nimetini yalanlayabilirsiniz ifadesiyle nimet farkindaligini tekrar tekrar hatirlatir.",
+        "topics": [
+          "nimet",
+          "farkindalik",
+          "sukur"
+        ]
+      }
+    ],
+    "duas": [
+      {
+        "id": "d_night_1",
+        "moodColors": [
+          "night"
+        ],
+        "text_tr": "Allah’im, kalbimde tasidigim yorgunlugu Sen biliyorsun. Bana, zorun icindeki gizli kolayliklari goster. Kendimi yalniz ve eksik hissettigim anlarda, Senin rahmetinle sar beni.",
+        "tags": [
+          "teselli",
+          "umut",
+          "yalnizlik"
+        ]
+      },
+      {
+        "id": "d_twilight_1",
+        "moodColors": [
+          "twilight"
+        ],
+        "text_tr": "Allah’im, icimdeki daginikligi Sen biliyorsun. Bana, Seni anarken huzur bulan bir kalp nasip et. Gelecekle ilgili kaygilarimi Sana emanet ediyorum; beni koruyan, bana yeten yalniz Sensin.",
+        "tags": [
+          "sukunet",
+          "tevekkul",
+          "guven"
+        ]
+      },
+      {
+        "id": "d_sunrise_1",
+        "moodColors": [
+          "sunrise"
+        ],
+        "text_tr": "Allah’im, attigim kucuk adimlari kabul et. Kalbimi Sana yaklastiracak yollari bana ac. Attigim her adimda beni, Senin razi oldugun yollara yoneIt.",
+        "tags": [
+          "yol_bulma",
+          "gayret",
+          "manevi_bag"
+        ]
+      },
+      {
+        "id": "d_sun_1",
+        "moodColors": [
+          "sun"
+        ],
+        "text_tr": "Allah’im, hayatimdaki gorunen ve gorunmeyen butun nimetlerin icin Sana hamd ederim. Bu huzuru sadece kendim icin degil, etrafima da yansitabilen bir kul olmami nasip et. Kalbimi sukurle, dilimi zikrinle diri tut.",
+        "tags": [
+          "sukur",
+          "huzur",
+          "farkindalik"
+        ]
+      }
+    ],
+    "asma": [
+      {
+        "id": "asma_rahman",
+        "name_ar": "ٱلرَّحْمَٰن",
+        "name_tr": "Er-Rahman",
+        "meaning_tr": "Dunya ve ahirette butun mahlukata merhamet eden.",
+        "recommendedMoodColors": [
+          "night",
+          "sun"
+        ],
+        "suggestedCount": 33,
+        "sample_dhikr_tr": "Ya Rahman"
+      },
+      {
+        "id": "asma_rahim",
+        "name_ar": "ٱلرَّحِيم",
+        "name_tr": "Er-Rahim",
+        "meaning_tr": "Ozellikle inanclilara rahmeti ince ince tecelli eden.",
+        "recommendedMoodColors": [
+          "night"
+        ],
+        "suggestedCount": 33,
+        "sample_dhikr_tr": "Ya Rahim"
+      },
+      {
+        "id": "asma_latif",
+        "name_ar": "ٱللَّطِيف",
+        "name_tr": "El-Latif",
+        "meaning_tr": "Her seyin inceliklerini bilen, kalpleri ince lutfuyla saran.",
+        "recommendedMoodColors": [
+          "night",
+          "sun"
+        ],
+        "suggestedCount": 33,
+        "sample_dhikr_tr": "Ya Latif"
+      },
+      {
+        "id": "asma_vedud",
+        "name_ar": "ٱلْوَدُود",
+        "name_tr": "El-Vedud",
+        "meaning_tr": "Kullarini cok seven ve sevilmeye en layik olan.",
+        "recommendedMoodColors": [
+          "night",
+          "twilight"
+        ],
+        "suggestedCount": 33,
+        "sample_dhikr_tr": "Ya Vedud"
+      },
+      {
+        "id": "asma_salam",
+        "name_ar": "ٱلسَّلَام",
+        "name_tr": "Es-Selam",
+        "meaning_tr": "Her turlu ayip ve noksandan uzak, huzur ve guven kaynagi olan.",
+        "recommendedMoodColors": [
+          "twilight",
+          "sun"
+        ],
+        "suggestedCount": 33,
+        "sample_dhikr_tr": "Ya Selam"
+      },
+      {
+        "id": "asma_mumin",
+        "name_ar": "ٱلْمُؤْمِن",
+        "name_tr": "El-Mu’min",
+        "meaning_tr": "Guven veren, emin kilan.",
+        "recommendedMoodColors": [
+          "twilight"
+        ],
+        "suggestedCount": 33,
+        "sample_dhikr_tr": "Ya Mu’min"
+      },
+      {
+        "id": "asma_vekil",
+        "name_ar": "ٱلْوَكِيل",
+        "name_tr": "El-Vekil",
+        "meaning_tr": "Kullarinin islerini en guzel sekilde ustlenen, onlara yeten vekil.",
+        "recommendedMoodColors": [
+          "twilight"
+        ],
+        "suggestedCount": 33,
+        "sample_dhikr_tr": "Hasbunallahu ve ni’mel vekil"
+      },
+      {
+        "id": "asma_hadi",
+        "name_ar": "ٱلْهَادِي",
+        "name_tr": "El-Hadi",
+        "meaning_tr": "Hak yola erdiren, yol gosterici.",
+        "recommendedMoodColors": [
+          "sunrise"
+        ],
+        "suggestedCount": 33,
+        "sample_dhikr_tr": "Ya Hadi"
+      },
+      {
+        "id": "asma_fettah",
+        "name_ar": "ٱلْفَتَّاح",
+        "name_tr": "El-Fettah",
+        "meaning_tr": "Her turlu hayir kapisini acan.",
+        "recommendedMoodColors": [
+          "sunrise"
+        ],
+        "suggestedCount": 33,
+        "sample_dhikr_tr": "Ya Fettah"
+      },
+      {
+        "id": "asma_sekur",
+        "name_ar": "ٱلشَّكُور",
+        "name_tr": "Es-Sekur",
+        "meaning_tr": "Az bir amele cok karsilik veren, sukrunden dolayi kulundan razi olan.",
+        "recommendedMoodColors": [
+          "sun"
+        ],
+        "suggestedCount": 33,
+        "sample_dhikr_tr": "Ya Sekur"
+      }
+    ],
+    "moodColorContent": {
+      "night": {
+        "needs": [
+          "teselli",
+          "umut",
+          "oz_deger",
+          "yalnizlik",
+          "guclenme"
+        ],
+        "verseIds": [
+          "v_inshirah_94_5_6",
+          "v_baqara_2_286",
+          "v_zumar_39_53"
+        ],
+        "duaIds": [
+          "d_night_1"
+        ],
+        "asmaIds": [
+          "asma_rahman",
+          "asma_rahim",
+          "asma_latif",
+          "asma_vedud"
+        ]
+      },
+      "twilight": {
+        "needs": [
+          "sukunet",
+          "tevekkul",
+          "guven",
+          "umut"
+        ],
+        "verseIds": [
+          "v_rad_13_28",
+          "v_talaq_65_2_3"
+        ],
+        "duaIds": [
+          "d_twilight_1"
+        ],
+        "asmaIds": [
+          "asma_salam",
+          "asma_mumin",
+          "asma_vekil",
+          "asma_vedud"
+        ]
+      },
+      "sunrise": {
+        "needs": [
+          "yon_bulma",
+          "tevekkul",
+          "metanet",
+          "manevi_bag"
+        ],
+        "verseIds": [
+          "v_baqara_2_186",
+          "v_ankabut_29_69"
+        ],
+        "duaIds": [
+          "d_sunrise_1"
+        ],
+        "asmaIds": [
+          "asma_hadi",
+          "asma_fettah",
+          "asma_rahman"
+        ]
+      },
+      "sun": {
+        "needs": [
+          "sukur",
+          "tevazu",
+          "devamlilik",
+          "huzur"
+        ],
+        "verseIds": [
+          "v_ibrahim_14_7",
+          "v_rahman_55_13"
+        ],
+        "duaIds": [
+          "d_sun_1"
+        ],
+        "asmaIds": [
+          "asma_sekur",
+          "asma_rahman",
+          "asma_latif",
+          "asma_salam"
+        ]
+      }
+    }
+  }
+}
